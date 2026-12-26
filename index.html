@@ -4,156 +4,347 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Karamat Ghose — Unreal Engine 5 Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Unreal Engine 5 developer with 5+ years of C++ and Blueprint experience. Multiplayer and replication, Gameplay Ability System, AI, optimization and bug fixing. Shipped on Steam, Google Play and the App Store.">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karamat Ghose — Unreal Engine 5 Developer">
+<meta property="og:description" content="Multiplayer, GAS, AI and optimization in Unreal Engine 5. Shipped on Steam, Google Play and the App Store.">
+<meta property="og:url" content="https://karamatg07.github.io/">
+<meta property="og:image" content="https://karamatg07.github.io/img/wicked-west.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Cpath d='M20 14h8v16l14-16h10L36 31l17 19H42L28 34v16h-8z' fill='%23ff6a2b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0d12; --bg2:#11141b; --card:#151922; --line:#232837;
-    --ink:#eef1f6; --muted:#8b93a7; --accent:#ff6a2b; --accent2:#ffb02e;
+    --bg:#0b0d12; --bg2:#11141b; --card:#151922; --line:#232837; --line2:#2d3344;
+    --ink:#eef1f6; --muted:#8b93a7; --soft:#b9c0cf; --accent:#ff6a2b; --accent2:#ffb02e;
+    --ring:0 0 0 1px rgba(255,106,43,.35), 0 18px 48px rgba(0,0,0,.5);
+    --ease:cubic-bezier(.22,.61,.36,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  ::selection{background:var(--accent);color:#111}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-  h1,h2,h3,.logo,.num{font-family:Rajdhani,sans-serif}
+  h1,h2,h3,.logo,.num,.stat b,.ghost{font-family:Rajdhani,sans-serif}
 
-  nav{position:sticky;top:0;background:rgba(11,13,18,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:20}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-  .logo{font-weight:700;font-size:22px;letter-spacing:.04em}
+  /* ---------- scroll progress ---------- */
+  #prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 12px rgba(255,106,43,.7)}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.72);backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+  nav.stuck{border-bottom-color:var(--line);background:rgba(11,13,18,.92)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px;gap:16px}
+  .logo{font-weight:700;font-size:22px;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
+  .logo i{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 0 14px rgba(255,106,43,.8);font-style:normal}
   .logo span{color:var(--accent)}
-  .links{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--muted)}
-  .links a:hover{color:var(--ink)}
-  .nav-cta{background:var(--accent);color:#111;padding:8px 16px;border-radius:8px;font-weight:600;font-size:14px}
+  .links{display:flex;gap:4px;font-size:14px;font-weight:500}
+  .links a{color:var(--muted);padding:8px 13px;border-radius:8px;position:relative;transition:color .25s,background .25s}
+  .links a:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+  .links a.active{color:var(--ink)}
+  .links a.active::after{content:"";position:absolute;left:13px;right:13px;bottom:2px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .nav-right{display:flex;align-items:center;gap:10px}
+  .nav-cta{background:var(--accent);color:#111;padding:9px 18px;border-radius:9px;font-weight:600;font-size:14px;
+    transition:transform .2s var(--ease),box-shadow .2s}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,106,43,.35)}
+  .burger{display:none;width:42px;height:38px;border:1px solid var(--line);background:var(--bg2);border-radius:9px;
+    cursor:pointer;padding:0;place-items:center}
+  .burger b{display:block;width:17px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:.25s}
+  .burger b::before,.burger b::after{content:"";position:absolute;left:0;width:17px;height:2px;background:var(--ink);
+    border-radius:2px;transition:.25s}
+  .burger b::before{top:-6px} .burger b::after{top:6px}
+  nav.open .burger b{background:transparent}
+  nav.open .burger b::before{top:0;transform:rotate(45deg)}
+  nav.open .burger b::after{top:0;transform:rotate(-45deg)}
+  .mobile{display:none;border-top:1px solid var(--line);background:rgba(11,13,18,.97);backdrop-filter:blur(14px)}
+  .mobile a{display:block;padding:15px 24px;border-bottom:1px solid var(--line);color:var(--soft);font-weight:500}
+  nav.open .mobile{display:block}
 
-  header{position:relative;padding:110px 0 96px;overflow:hidden}
-  header::before{content:"";position:absolute;inset:0;
-    background:
-      radial-gradient(600px 300px at 80% 20%,rgba(255,106,43,.18),transparent 70%),
-      radial-gradient(500px 300px at 10% 90%,rgba(255,176,46,.08),transparent 70%),
-      linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/48px 48px,
-      linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/48px 48px;
-    pointer-events:none}
-  header .wrap{position:relative}
-  .tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);color:var(--muted);font-size:13px;font-weight:500;padding:6px 14px;border-radius:99px;margin-bottom:28px}
-  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e}
-  h1{font-size:clamp(44px,8vw,84px);line-height:1;font-weight:700;letter-spacing:-.01em;text-transform:uppercase}
-  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .role{font-family:Rajdhani,sans-serif;font-size:clamp(20px,3vw,28px);font-weight:600;color:var(--muted);margin-top:14px;letter-spacing:.02em}
-  .lead{font-size:18px;color:#b9c0cf;max-width:640px;margin:24px 0 36px}
+  /* ---------- hero ---------- */
+  header{position:relative;padding:116px 0 92px;overflow:hidden;--mx:75%;--my:25%}
+  .fx{position:absolute;inset:0;pointer-events:none}
+  .fx.grid{background:
+      linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px) 0 0/52px 52px,
+      linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px) 0 0/52px 52px;
+    mask-image:radial-gradient(130% 100% at 50% 0%,#000 35%,transparent 78%)}
+  .fx.aura::before,.fx.aura::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+  .fx.aura::before{width:620px;height:460px;right:-120px;top:-130px;background:radial-gradient(circle,rgba(255,106,43,.5),transparent 68%);animation:drift 15s var(--ease) infinite alternate}
+  .fx.aura::after{width:520px;height:420px;left:-150px;bottom:-170px;background:radial-gradient(circle,rgba(255,176,46,.26),transparent 68%);animation:drift2 18s var(--ease) infinite alternate}
+  .fx.spot{background:radial-gradient(420px 320px at var(--mx) var(--my),rgba(255,140,70,.14),transparent 72%);
+    transition:background .25s linear}
+  @keyframes drift{to{transform:translate3d(-70px,50px,0) scale(1.12)}}
+  @keyframes drift2{to{transform:translate3d(60px,-45px,0) scale(1.08)}}
+  header .wrap{position:relative;z-index:1}
+  .tag{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line2);background:rgba(17,20,27,.7);
+    color:var(--soft);font-size:13px;font-weight:500;padding:7px 15px;border-radius:99px;margin-bottom:30px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.65);animation:pulse 2.2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  h1{font-size:clamp(46px,8.6vw,92px);line-height:.95;font-weight:700;letter-spacing:-.015em;text-transform:uppercase}
+  h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2) 42%,#fff5e8 58%,var(--accent2) 72%,var(--accent));
+    background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+  @keyframes sheen{to{background-position:-260% 0}}
+  .role{font-family:Rajdhani,sans-serif;font-size:clamp(20px,3vw,29px);font-weight:600;color:var(--soft);margin-top:16px;letter-spacing:.02em}
+  .role .rot{color:var(--accent);position:relative}
+  .role .rot::after{content:"";display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:3px;
+    vertical-align:-.12em;animation:caret 1s steps(1) infinite}
+  @keyframes caret{50%{opacity:0}}
+  .lead{font-size:18px;color:var(--soft);max-width:660px;margin:24px 0 36px}
   .btns{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{padding:14px 24px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--bg2);transition:.2s}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#111}
-  .btn:hover{transform:translateY(-2px)}
-  .hero-stats{display:flex;gap:40px;margin-top:56px;flex-wrap:wrap}
-  .hero-stats div b{font-family:Rajdhani,sans-serif;font-size:40px;font-weight:700;display:block;line-height:1}
-  .hero-stats div span{font-size:13px;color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:15px 26px;border-radius:11px;font-weight:600;font-size:15px;
+    border:1px solid var(--line2);background:var(--bg2);transition:transform .2s var(--ease),box-shadow .25s,border-color .25s,background .25s}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#ff8a42);border-color:transparent;color:#140d07;
+    box-shadow:0 10px 30px rgba(255,106,43,.28)}
+  .btn:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .btn.primary:hover{box-shadow:0 16px 38px rgba(255,106,43,.42)}
+  .hero-stats{display:flex;gap:14px;margin-top:58px;flex-wrap:wrap}
+  .stat{flex:1 1 170px;background:linear-gradient(180deg,rgba(21,25,34,.9),rgba(17,20,27,.6));border:1px solid var(--line);
+    border-radius:15px;padding:20px 22px;transition:border-color .25s,transform .25s var(--ease)}
+  .stat:hover{border-color:var(--line2);transform:translateY(-3px)}
+  .stat b{font-size:40px;font-weight:700;display:block;line-height:1;
+    background:linear-gradient(135deg,#fff,#c9ced9);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:13px;color:var(--muted);display:block;margin-top:5px}
 
-  section{padding:88px 0;border-top:1px solid var(--line)}
-  .sec-head{margin-bottom:44px}
-  .num{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.2em;display:block;margin-bottom:6px}
-  h2{font-size:clamp(34px,5vw,48px);font-weight:700;text-transform:uppercase;line-height:1.05}
-  .sec-sub{color:var(--muted);max-width:620px;margin-top:12px}
+  /* ---------- marquee ---------- */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);
+    overflow:hidden;padding:15px 0;
+    mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+  .track{display:flex;gap:40px;width:max-content;animation:slide 38s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .track span{font-family:Rajdhani,sans-serif;font-size:17px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+    color:#6e768a;white-space:nowrap;display:flex;align-items:center;gap:40px}
+  .track span::after{content:"";width:6px;height:6px;background:var(--accent);transform:rotate(45deg);opacity:.9;flex:none}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:92px 0;border-top:1px solid var(--line);position:relative}
+  .sec-head{margin-bottom:46px}
+  .num{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.24em;display:inline-flex;align-items:center;gap:10px;margin-bottom:10px}
+  .num::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--accent),transparent)}
+  h2{font-size:clamp(34px,5vw,50px);font-weight:700;text-transform:uppercase;line-height:1.03;letter-spacing:-.01em}
+  .sec-sub{color:var(--muted);max-width:640px;margin-top:13px}
 
   .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
   .about-grid p{font-size:17px;color:#c4cad6;margin-bottom:16px}
   .about-grid p strong{color:var(--ink)}
-  .genres{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
-  .genres h3{font-size:20px;text-transform:uppercase;margin-bottom:16px;letter-spacing:.03em}
+  .genres{background:linear-gradient(180deg,var(--card),rgba(17,20,27,.5));border:1px solid var(--line);border-radius:18px;padding:28px}
+  .genres h3{font-size:20px;text-transform:uppercase;margin-bottom:18px;letter-spacing:.03em}
   .pills{display:flex;flex-wrap:wrap;gap:8px}
-  .pill{font-size:13px;font-weight:500;padding:7px 14px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:#c4cad6}
+  .pill{font-size:13px;font-weight:500;padding:8px 15px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);
+    color:#c4cad6;transition:.22s}
+  .pill:hover{border-color:var(--accent);color:var(--ink);transform:translateY(-2px)}
 
+  /* ---------- filters ---------- */
+  .filters{display:flex;gap:9px;flex-wrap:wrap;margin:-22px 0 30px}
+  .filters button{font:600 13.5px Inter,sans-serif;color:var(--muted);background:var(--bg2);border:1px solid var(--line);
+    padding:9px 17px;border-radius:99px;cursor:pointer;transition:.22s}
+  .filters button:hover{color:var(--ink);border-color:var(--line2)}
+  .filters button[aria-pressed="true"]{background:rgba(255,106,43,.13);border-color:rgba(255,106,43,.45);color:var(--accent)}
+
+  /* ---------- projects ---------- */
   .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
-  .proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
-  .proj:hover{transform:translateY(-4px);border-color:rgba(255,106,43,.5);box-shadow:0 18px 40px rgba(0,0,0,.4)}
-  .thumb{height:170px;position:relative;display:flex;align-items:flex-end;padding:18px;overflow:hidden}
-  .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/24px 24px}
-  .thumb .badge{position:relative;z-index:1;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.45);padding:5px 10px;border-radius:6px;backdrop-filter:blur(4px)}
-  .thumb .big{position:absolute;right:16px;top:8px;font-family:Rajdhani,sans-serif;font-size:72px;font-weight:700;opacity:.25;z-index:1}
-  .thumb.has-img{height:200px;background-size:cover;background-position:center}
-  .thumb.has-img::after{background:linear-gradient(transparent 45%,rgba(0,0,0,.65))}
-  .thumb.has-img .big{display:none}
-  .g1{background:linear-gradient(135deg,#7c2d12,#c2410c 55%,#f59e0b)}
-  .g2{background:linear-gradient(135deg,#082f49,#0e7490 60%,#22d3ee)}
-  .g3{background:linear-gradient(135deg,#2e1065,#6d28d9 60%,#c084fc)}
-  .g4{background:linear-gradient(135deg,#14532d,#16a34a 60%,#86efac)}
-  .g5{background:linear-gradient(135deg,#1c1917,#57534e 55%,#f97316)}
-  .g6{background:linear-gradient(135deg,#450a0a,#b91c1c 60%,#fb7185)}
-  .g7{background:linear-gradient(135deg,#1e1b4b,#4338ca 55%,#f59e0b)}
+  .proj{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+  .proj::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;pointer-events:none;opacity:0;
+    background:linear-gradient(135deg,var(--accent),transparent 45%,var(--accent2));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+    transition:opacity .3s;z-index:2}
+  .proj:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+  .proj:hover::before{opacity:1}
+  .proj.hide{display:none}
+  .thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--bg2)}
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .55s var(--ease),filter .4s;filter:saturate(.92)}
+  .thumb.cover::after{background:linear-gradient(rgba(8,10,14,.5) 0%,transparent 34%,transparent 62%,rgba(8,10,14,.5))}
+  .thumb.cover .badge{top:13px;bottom:auto}
+  .thumb.cover img{filter:saturate(1)}
+  .proj:hover .thumb img{transform:scale(1.07);filter:saturate(1.05)}
+  .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 42%,rgba(8,10,14,.82))}
+  .badge{position:absolute;left:14px;bottom:13px;z-index:1;font-size:10.5px;font-weight:700;letter-spacing:.13em;
+    text-transform:uppercase;background:rgba(10,12,16,.72);border:1px solid rgba(255,255,255,.14);padding:6px 11px;
+    border-radius:7px;backdrop-filter:blur(6px)}
+  .play{position:absolute;right:14px;bottom:13px;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;
+    place-items:center;background:rgba(255,106,43,.92);color:#130c06;
+    box-shadow:0 8px 22px rgba(255,106,43,.45);transform:scale(.88);opacity:.85;transition:.3s var(--ease)}
+  .play svg{width:14px;height:14px;margin-left:2px;fill:currentColor}
+  .proj:hover .play{transform:scale(1);opacity:1}
   .proj-body{padding:22px;display:flex;flex-direction:column;flex:1}
-  .proj h3{font-size:22px;line-height:1.2;margin-bottom:8px}
-  .proj p{color:var(--muted);font-size:15px;margin-bottom:16px;flex:1}
-  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-  .chip{font-size:12px;font-weight:600;background:var(--bg2);border:1px solid var(--line);padding:3px 9px;border-radius:6px;color:#aab2c3}
+  .proj h3{font-size:23px;line-height:1.18;margin-bottom:9px}
+  .proj p{color:var(--muted);font-size:15px;margin-bottom:17px;flex:1}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:17px}
+  .chip{font-size:11.5px;font-weight:600;background:var(--bg2);border:1px solid var(--line);padding:4px 10px;
+    border-radius:7px;color:#aab2c3;letter-spacing:.02em}
   .plinks{display:flex;gap:8px;flex-wrap:wrap}
-  .plink{font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;background:rgba(255,106,43,.12);color:var(--accent);border:1px solid rgba(255,106,43,.3);transition:.2s}
-  .plink:hover{background:var(--accent);color:#111}
+  .plink{font-size:13px;font-weight:600;padding:9px 15px;border-radius:9px;background:rgba(255,106,43,.1);
+    color:var(--accent);border:1px solid rgba(255,106,43,.28);transition:.22s}
+  .plink:hover{background:var(--accent);color:#130c06;border-color:var(--accent)}
 
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-  .skill-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
-  .skill-card .ico{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(255,106,43,.12);color:var(--accent);font-size:20px;margin-bottom:16px}
+  @media(min-width:980px){
+    .proj.featured{grid-column:span 2;flex-direction:row}
+    .proj.featured .thumb{flex:0 0 46%;aspect-ratio:auto}
+    .proj.featured .proj-body{padding:34px;justify-content:center}
+    .proj.featured h3{font-size:31px;margin-bottom:12px}
+    .proj.featured p{font-size:16px;flex:0 0 auto;margin-bottom:22px}
+  }
+
+  /* ---------- skills ---------- */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:20px}
+  .skill-card{background:linear-gradient(180deg,var(--card),rgba(17,20,27,.55));border:1px solid var(--line);
+    border-radius:18px;padding:27px;transition:transform .28s var(--ease),border-color .28s}
+  .skill-card:hover{transform:translateY(-5px);border-color:var(--line2)}
+  .skill-card .ico svg{width:22px;height:22px}
+  .skill-card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(255,106,43,.22),rgba(255,176,46,.1));color:var(--accent);font-size:21px;
+    margin-bottom:17px;border:1px solid rgba(255,106,43,.2);transition:box-shadow .3s}
+  .skill-card:hover .ico{box-shadow:0 0 26px rgba(255,106,43,.3)}
   .skill-card h3{font-size:21px;text-transform:uppercase;margin-bottom:14px;letter-spacing:.02em}
   .skill-card ul{list-style:none}
-  .skill-card li{font-size:14.5px;color:#b9c0cf;padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--line)}
+  .skill-card li{font-size:14.5px;color:var(--soft);padding:8px 0 8px 19px;position:relative;border-top:1px solid var(--line)}
   .skill-card li:first-child{border-top:0}
-  .skill-card li::before{content:"";position:absolute;left:0;top:14px;width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
+  .skill-card li::before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;background:var(--accent);
+    transform:rotate(45deg);transition:box-shadow .3s}
+  .skill-card:hover li::before{box-shadow:0 0 10px rgba(255,106,43,.8)}
 
-  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-  .how div{border-left:3px solid var(--accent);background:var(--card);border-radius:0 14px 14px 0;padding:22px}
-  .how b{display:block;font-family:Rajdhani,sans-serif;font-size:20px;margin-bottom:6px}
-  .how span{color:var(--muted);font-size:14.5px}
+  /* ---------- process ---------- */
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(234px,1fr));gap:20px}
+  .how div{position:relative;overflow:hidden;border-left:3px solid var(--accent);background:var(--card);
+    border-radius:0 16px 16px 0;padding:24px;transition:transform .28s var(--ease),background .28s}
+  .how div:hover{transform:translateX(5px);background:#191e29}
+  .how .ghost{position:absolute;right:14px;top:-16px;font-size:78px;font-weight:700;color:rgba(255,255,255,.04);line-height:1;letter-spacing:-.02em}
+  .how b{display:block;font-family:Rajdhani,sans-serif;font-size:21px;margin-bottom:6px;position:relative}
+  .how span{color:var(--muted);font-size:14.5px;position:relative}
 
-  .contact-box{position:relative;overflow:hidden;background:linear-gradient(135deg,#1a1210,#151922);border:1px solid var(--line);border-radius:24px;padding:64px 32px;text-align:center}
-  .contact-box::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 220px at 50% 0%,rgba(255,106,43,.22),transparent 70%)}
-  .contact-box>*{position:relative}
-  .contact-box h2{margin-bottom:14px}
-  .contact-box p{color:#b9c0cf;max-width:560px;margin:0 auto 32px}
+  /* ---------- contact ---------- */
+  .contact-box{position:relative;overflow:hidden;background:linear-gradient(135deg,#1b1210,#151922 60%);
+    border:1px solid var(--line2);border-radius:26px;padding:70px 32px;text-align:center}
+  .contact-box::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(540px 240px at 50% 0%,rgba(255,106,43,.24),transparent 70%)}
+  .contact-box::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/40px 40px,
+               linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px) 0 0/40px 40px}
+  .contact-box>*{position:relative;z-index:1}
+  .contact-box h2{margin:8px 0 14px}
+  .contact-box p{color:var(--soft);max-width:580px;margin:0 auto 34px}
   .contact-list{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-  .contact-list a{border:1px solid var(--line);background:var(--bg2);padding:13px 20px;border-radius:10px;font-size:15px;font-weight:500;transition:.2s}
-  .contact-list a:hover{border-color:var(--accent)}
-  .contact-list a.primary{background:var(--accent);border-color:var(--accent);color:#111;font-weight:600}
-  .copy{margin-top:18px;font-size:13px;color:var(--muted)}
-  .copy button{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline}
-  footer{text-align:center;padding:36px;color:var(--muted);font-size:14px}
+  .contact-list a{border:1px solid var(--line2);background:rgba(17,20,27,.8);padding:14px 22px;border-radius:11px;
+    font-size:15px;font-weight:500;transition:transform .2s var(--ease),border-color .25s,box-shadow .25s}
+  .contact-list a:hover{transform:translateY(-3px);border-color:var(--accent)}
+  .contact-list a.primary{background:linear-gradient(135deg,var(--accent),#ff8a42);border-color:transparent;color:#140d07;
+    font-weight:600;box-shadow:0 10px 30px rgba(255,106,43,.28)}
+  footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:32px 24px;max-width:1120px;margin:0 auto;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+  footer a:hover{color:var(--accent)}
 
-  @media(max-width:760px){
-    .links{display:none}
+  /* ---------- reviews ---------- */
+  .rev-top{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+  .rev-score{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);background:var(--bg2);
+    border-radius:99px;padding:9px 18px}
+  .rev-score b{font-family:Rajdhani,sans-serif;font-size:22px;font-weight:700;line-height:1;color:var(--accent2)}
+  .rev-score span{font-size:13px;color:var(--muted)}
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(288px,1fr));gap:20px}
+  .rev{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--card),rgba(17,20,27,.55));
+    border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;
+    transition:transform .28s var(--ease),border-color .28s,box-shadow .28s}
+  .rev:hover{transform:translateY(-5px);border-color:var(--line2);box-shadow:0 18px 44px rgba(0,0,0,.42)}
+  .rev::after{content:"\201D";position:absolute;right:16px;top:-16px;font-family:Rajdhani,sans-serif;font-size:116px;
+    font-weight:700;color:rgba(255,106,43,.07);line-height:1;pointer-events:none}
+  .stars{display:flex;gap:4px;margin-bottom:15px}
+  .stars svg{width:16px;height:16px;fill:var(--accent2);flex:none}
+  .rev q{quotes:none;color:var(--soft);font-size:15.5px;flex:1;position:relative}
+  .rev .who{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);
+    letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  @media(min-width:980px){.rev.wide{grid-column:span 2}}
+
+  /* ---------- toolbox + certification ---------- */
+  .toolbox{margin-top:22px;background:linear-gradient(180deg,var(--card),rgba(17,20,27,.5));border:1px solid var(--line);
+    border-radius:18px;padding:28px}
+  .toolbox h3{font-size:20px;text-transform:uppercase;margin-bottom:18px;letter-spacing:.03em}
+  .cert{margin-top:22px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+    background:linear-gradient(135deg,rgba(255,106,43,.09),var(--card) 55%);border:1px solid var(--line2);
+    border-radius:18px;padding:24px 28px}
+  .cert .ico{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(255,106,43,.25),rgba(255,176,46,.12));border:1px solid rgba(255,106,43,.25);
+    color:var(--accent)}
+  .cert .ico svg{width:25px;height:25px}
+  .cert h3{font-family:Rajdhani,sans-serif;font-size:23px;font-weight:700;line-height:1.2}
+  .cert p{color:var(--muted);font-size:14.5px;margin-top:3px}
+  .cert .meta{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);border:1px solid rgba(255,106,43,.3);background:rgba(255,106,43,.1);padding:8px 14px;border-radius:99px}
+  @media(max-width:620px){.cert .meta{margin-left:0}}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    .links,.nav-cta{display:none}
+    .burger{display:grid}
     .about-grid{grid-template-columns:1fr}
-    header{padding:72px 0 64px}
-    .hero-stats{gap:28px}
+    header{padding:78px 0 68px}
+    section{padding:72px 0}
+    .contact-box{padding:54px 22px}
+    footer{justify-content:center;text-align:center}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
   }
 </style>
 </head>
 <body>
-<nav><div class="wrap">
-  <a href="#top" class="logo">KARAMAT<span>.</span>DEV</a>
-  <div class="links"><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
-  <a href="#contact" class="nav-cta">Hire me</a>
+<div id="prog"></div>
+
+<nav id="nav"><div class="wrap">
+  <a href="#top" class="logo"><i></i>KARAMAT<span>.</span>DEV</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#work">Projects</a><a href="#reviews">Reviews</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <a href="#contact" class="nav-cta">Hire me</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><b></b></button>
+  </div>
+</div>
+<div class="mobile" id="mobile">
+  <a href="#about">About</a><a href="#work">Projects</a><a href="#reviews">Reviews</a><a href="#skills">Skills</a><a href="#how">Process</a><a href="#contact">Contact</a>
 </div></nav>
 
-<header id="top"><div class="wrap">
-  <span class="tag"><span class="dot"></span>Available for new projects · Lahore, Pakistan</span>
-  <h1>Karamat <span class="grad">Ghose</span></h1>
-  <div class="role">Unreal Engine 5 Developer · C++ &amp; Blueprints · Multiplayer · GAS · AI</div>
-  <p class="lead">I help game studios and indie teams ship stable, optimized UE5 features, from multiplayer gameplay and replication to abilities and AI.</p>
-  <div class="btns">
-    <a href="#work" class="btn primary">View my projects</a>
-    <a href="#contact" class="btn">Send a project brief</a>
+<header id="top">
+  <div class="fx aura"></div><div class="fx grid"></div><div class="fx spot" id="spot"></div>
+  <div class="wrap">
+    <span class="tag"><span class="dot"></span>Available for new projects · Lahore, Pakistan</span>
+    <h1>Karamat <span class="grad">Ghose</span></h1>
+    <div class="role">Unreal Engine 5 Developer · <span class="rot" id="rot">Multiplayer</span></div>
+    <p class="lead">I help game studios and indie teams ship stable, optimized UE5 features, from multiplayer gameplay and replication to abilities and AI.</p>
+    <div class="btns">
+      <a href="#work" class="btn primary">View my projects →</a>
+      <a href="#contact" class="btn">Send a project brief</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b data-count="5" data-suffix="+">0</b><span>Years in Unreal Engine</span></div>
+      <div class="stat"><b data-count="8">0</b><span>Featured projects</span></div>
+      <div class="stat"><b style="font-size:26px;padding-top:7px">Steam · Play · iOS</b><span>Shipped platforms</span></div>
+    </div>
   </div>
-  <div class="hero-stats">
-    <div><b>5+</b><span>Years in Unreal Engine</span></div>
-    <div><b>7</b><span>Featured projects</span></div>
-    <div><b>Steam · Play · iOS</b><span>Shipped platforms</span></div>
-  </div>
-</div></header>
+</header>
+
+<div class="marquee"><div class="track" id="track"></div></div>
 
 <section id="about"><div class="wrap">
-  <div class="sec-head"><span class="num">01 / ABOUT</span><h2>Built to fit your codebase</h2></div>
+  <div class="sec-head reveal"><span class="num">01 / ABOUT</span><h2>Built to fit your codebase</h2></div>
   <div class="about-grid">
-    <div>
+    <div class="reveal">
       <p>I'm an <strong>Unreal Engine 5 developer with 5+ years of C++ and Blueprint experience</strong> building multiplayer gameplay, replication, the Gameplay Ability System (GAS), and AI.</p>
       <p>Need a new mechanic built, a multiplayer bug fixed, or an existing project cleaned up and optimized? I work <strong>inside your existing codebase</strong> and deliver features that fit your architecture, not throwaway code that needs rewriting later.</p>
     </div>
-    <div class="genres">
+    <div class="genres reveal">
       <h3>Genres I work in</h3>
       <div class="pills">
         <span class="pill">Multiplayer FPS</span><span class="pill">Shooters</span><span class="pill">Survival</span>
@@ -165,25 +356,47 @@
 </div></section>
 
 <section id="work"><div class="wrap">
-  <div class="sec-head"><span class="num">02 / PROJECTS</span><h2>Recent work</h2>
+  <div class="sec-head reveal"><span class="num">02 / PROJECTS</span><h2>Recent work</h2>
     <p class="sec-sub">Shipped titles on Steam and mobile stores, plus UE5 demos and gameplay systems.</p></div>
-  <div class="projects">
 
-    <div class="proj"><div class="thumb g1 has-img" style="background-image:url('img/wicked-west.jpg')"><span class="big">FPS</span><span class="badge">Steam · Multiplayer</span></div>
+  <div class="filters reveal" id="filters">
+    <button data-f="all" aria-pressed="true">All work</button>
+    <button data-f="shipped" aria-pressed="false">Shipped titles</button>
+    <button data-f="demo" aria-pressed="false">UE5 demos</button>
+    <button data-f="mobile" aria-pressed="false">Mobile</button>
+  </div>
+
+  <div class="projects" id="grid">
+
+    <article class="proj featured reveal" data-cat="shipped">
+      <a class="thumb" href="https://store.steampowered.com/app/2661690/TheWickedWest/" target="_blank" rel="noopener" aria-label="The Wicked West on Steam">
+        <img src="img/wicked-west.jpg" alt="The Wicked West gameplay" loading="lazy">
+        <span class="badge">Steam · Multiplayer</span>
+      </a>
       <div class="proj-body"><h3>The Wicked West</h3>
         <p>Gameplay development for a Western-themed FPS, focusing on weapon mechanics, shooting interactions, and multiplayer gameplay.</p>
         <div class="chips"><span class="chip">Unreal Engine</span><span class="chip">FPS</span><span class="chip">Multiplayer</span></div>
         <div class="plinks"><a class="plink" href="https://store.steampowered.com/app/2661690/TheWickedWest/" target="_blank" rel="noopener">View on Steam ↗</a></div>
-      </div></div>
+      </div>
+    </article>
 
-    <div class="proj"><div class="thumb g2 has-img" style="background-image:url('img/deepest-trench.jpg')"><span class="big">CO-OP</span><span class="badge">Steam · Co-op</span></div>
+    <article class="proj reveal" data-cat="shipped">
+      <a class="thumb" href="https://store.steampowered.com/app/2918130/Deepest_Trench/" target="_blank" rel="noopener" aria-label="Deepest Trench on Steam">
+        <img src="img/deepest-trench.jpg" alt="Deepest Trench gameplay" loading="lazy">
+        <span class="badge">Steam · Co-op</span>
+      </a>
       <div class="proj-body"><h3>Deepest Trench</h3>
         <p>A cooperative underwater adventure where players work together to explore dangerous environments, solve challenges, and progress through the game.</p>
         <div class="chips"><span class="chip">Unreal Engine</span><span class="chip">Co-op</span><span class="chip">Multiplayer</span></div>
         <div class="plinks"><a class="plink" href="https://store.steampowered.com/app/2918130/Deepest_Trench/" target="_blank" rel="noopener">View on Steam ↗</a></div>
-      </div></div>
+      </div>
+    </article>
 
-    <div class="proj"><div class="thumb g4 has-img" style="background-image:url('img/tucks-green-heart.jpg')"><span class="big">MOBILE</span><span class="badge">Google Play · App Store</span></div>
+    <article class="proj reveal" data-cat="shipped mobile">
+      <a class="thumb" href="https://play.google.com/store/apps/details?id=com.bgs.tucksgreenheart" target="_blank" rel="noopener" aria-label="Tuck's Green Heart on Google Play">
+        <img src="img/tucks-green-heart.jpg" alt="Tuck's Green Heart gameplay" loading="lazy">
+        <span class="badge">Google Play · App Store</span>
+      </a>
       <div class="proj-body"><h3>Tuck's Green Heart</h3>
         <p>A UE5 mobile game released on both Android and iOS.</p>
         <div class="chips"><span class="chip">UE5</span><span class="chip">Mobile</span><span class="chip">Android</span><span class="chip">iOS</span></div>
@@ -191,94 +404,299 @@
           <a class="plink" href="https://play.google.com/store/apps/details?id=com.bgs.tucksgreenheart" target="_blank" rel="noopener">Google Play ↗</a>
           <a class="plink" href="https://apps.apple.com/us/app/tucks-green-heart/id6744701747" target="_blank" rel="noopener">App Store ↗</a>
         </div>
-      </div></div>
+      </div>
+    </article>
 
-    <div class="proj"><div class="thumb g5 has-img" style="background-image:url('img/tps-shooter.jpg');background-position:center 30%"><span class="big">TPS</span><span class="badge">UE5 Demo</span></div>
+    <article class="proj reveal" data-cat="demo mobile">
+      <a class="thumb cover" href="https://drive.google.com/file/d/1u6IjuE-FkOcR5HSSdE4LucIq4yEO7B80/view?usp=sharing" target="_blank" rel="noopener" aria-label="Watch the Off-Road Legends gameplay demo">
+        <img src="img/off-road-legends.jpg" alt="Off-Road Legends buggy racing through desert dunes" loading="lazy">
+        <span class="badge">Android · Racing</span><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
+      <div class="proj-body"><h3>Off-Road Legends: 3D Android Racing Game</h3>
+        <p>A 3D off-road racing game for Android built in Unreal Engine 5.7 with Claude Opus 5.6. Six vehicles race up to five AI rivals across snowy mountains, forest, a river crossing, mud and desert dunes, with realistic vehicle physics, touch controls, three camera views, live race standings, a garage, saved coins and best times, and full offline play.</p>
+        <div class="chips"><span class="chip">UE5.7</span><span class="chip">Android</span><span class="chip">Vehicle Physics</span><span class="chip">Racing AI</span><span class="chip">Claude Opus 5.6</span></div>
+        <div class="plinks"><a class="plink" href="https://drive.google.com/file/d/1u6IjuE-FkOcR5HSSdE4LucIq4yEO7B80/view?usp=sharing" target="_blank" rel="noopener">Watch demo ↗</a></div>
+      </div>
+    </article>
+
+    <article class="proj reveal" data-cat="demo">
+      <a class="thumb" href="https://drive.google.com/drive/folders/1oQAuishpk2L8uvZQjJ5cjOZwF4UvTXl_" target="_blank" rel="noopener" aria-label="Watch the third-person shooter demo">
+        <img src="img/tps-shooter.jpg" alt="UE5 third-person shooter demo" loading="lazy" style="object-position:center 30%">
+        <span class="badge">UE5 Demo</span><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
       <div class="proj-body"><h3>UE5 Third-Person AAA-Style Shooter</h3>
         <p>Third-person shooter in UE5 built with C++ and Blueprints, with a weapon system, aiming and recoil, and enemy AI.</p>
         <div class="chips"><span class="chip">C++</span><span class="chip">Blueprints</span><span class="chip">Weapons</span><span class="chip">AI</span></div>
         <div class="plinks"><a class="plink" href="https://drive.google.com/drive/folders/1oQAuishpk2L8uvZQjJ5cjOZwF4UvTXl_" target="_blank" rel="noopener">Watch demo ↗</a></div>
-      </div></div>
+      </div>
+    </article>
 
-    <div class="proj"><div class="thumb g6 has-img" style="background-image:url('img/soul-seeker.jpg');background-position:center 20%"><span class="big">RPG</span><span class="badge">UE5 Demo</span></div>
+    <article class="proj reveal" data-cat="demo">
+      <a class="thumb" href="https://drive.google.com/file/d/1oP0kYiyGWTVqGmL2NlgXWBmBfemowY7d/view" target="_blank" rel="noopener" aria-label="Watch the Soul Seeker demo">
+        <img src="img/soul-seeker.jpg" alt="Soul Seeker RPG demo" loading="lazy" style="object-position:center 20%">
+        <span class="badge">UE5 Demo</span><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
       <div class="proj-body"><h3>Soul Seeker – UE5 RPG Demo</h3>
         <p>Action RPG with melee combat, inventory, and character progression. Worked on SFX/VFX integration, then took ownership of further demo development and gameplay refinement.</p>
         <div class="chips"><span class="chip">UE5</span><span class="chip">Melee Combat</span><span class="chip">Inventory</span><span class="chip">VFX</span></div>
         <div class="plinks"><a class="plink" href="https://drive.google.com/file/d/1oP0kYiyGWTVqGmL2NlgXWBmBfemowY7d/view" target="_blank" rel="noopener">Gameplay demo ↗</a></div>
-      </div></div>
+      </div>
+    </article>
 
-    <div class="proj"><div class="thumb g3 has-img" style="background-image:url('img/jinn-skill.jpg')"><span class="big">GAS</span><span class="badge">Ability System</span></div>
+    <article class="proj reveal" data-cat="demo">
+      <a class="thumb" href="https://drive.google.com/file/d/11w9dMJuoWkMsCWzFwqabbSQ7VC46rUeJ/view?usp=sharing" target="_blank" rel="noopener" aria-label="Watch the Jinn skill system demo">
+        <img src="img/jinn-skill.jpg" alt="Jinn skill system combat demo" loading="lazy">
+        <span class="badge">Ability System</span><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
       <div class="proj-body"><h3>Jinn Skill System – UE Combat</h3>
         <p>Ability system built with the Gameplay Ability System, featuring special skills, cooldowns, and Niagara VFX.</p>
         <div class="chips"><span class="chip">GAS</span><span class="chip">Niagara</span><span class="chip">Combat</span></div>
         <div class="plinks"><a class="plink" href="https://drive.google.com/file/d/11w9dMJuoWkMsCWzFwqabbSQ7VC46rUeJ/view?usp=sharing" target="_blank" rel="noopener">Watch demo ↗</a></div>
-      </div></div>
+      </div>
+    </article>
 
-    <div class="proj"><div class="thumb g7 has-img" style="background-image:url('img/mortar-racing.jpg')"><span class="big">UE5.8</span><span class="badge">Racing Game · C++</span></div>
+    <article class="proj reveal" data-cat="demo">
+      <a class="thumb" href="https://drive.google.com/drive/folders/1Mg2K2zgwylsnrVLqig8LIo36M8r3-Kmh" target="_blank" rel="noopener" aria-label="Watch the predictive mortar system demo">
+        <img src="img/mortar-racing.jpg" alt="Predictive mortar system in a racing game" loading="lazy">
+        <span class="badge">Racing · C++</span><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
       <div class="proj-body"><h3>Predictive Mortar System</h3>
         <p>A predictive mortar system for a racing game in Unreal Engine 5.8 using C++, built with Claude Code (Opus 5.5) for AI-guided implementation, debugging, and gameplay testing.</p>
         <div class="chips"><span class="chip">UE5.8</span><span class="chip">C++</span><span class="chip">Racing</span><span class="chip">AI-assisted dev</span></div>
         <div class="plinks"><a class="plink" href="https://drive.google.com/drive/folders/1Mg2K2zgwylsnrVLqig8LIo36M8r3-Kmh" target="_blank" rel="noopener">Watch demo ↗</a></div>
-      </div></div>
+      </div>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <div class="sec-head reveal"><span class="num">03 / REVIEWS</span><h2>What clients say</h2>
+    <p class="sec-sub">Feedback from studios and clients I've delivered Unreal Engine work for.</p>
+    <div class="rev-top"><span class="rev-score"><svg style="width:17px;height:17px;fill:var(--accent2)" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><b>5.0</b><span>across client reviews</span></span></div>
+  </div>
+  <div class="reviews">
+
+    <article class="rev wide reveal">
+      <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg></div>
+      <q>Karamat is a very professional individual. I am very impressed with his quality of work, his ethics, and ability to communicate well to make sure we are all on the same page, from setting the goals to negotiating pay. He is very flexible, and willful, and delivers top results.</q>
+      <div class="who">Verified client review</div>
+    </article>
+
+    <article class="rev reveal">
+      <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg></div>
+      <q>Excellent work on a complex project with tight deadlines.</q>
+      <div class="who">Verified client review</div>
+    </article>
+
+    <article class="rev reveal">
+      <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg></div>
+      <q>Karamat did a good job, he is skilled at what he does.</q>
+      <div class="who">Verified client review</div>
+    </article>
+
+    <article class="rev wide reveal">
+      <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.43 6.72L12 16.9l-6.08 3.4 1.43-6.72-5.1-4.6 6.85-.72z"/></svg></div>
+      <q>Freelancer was very responsive, quick and very easy to deal with. Talented freelancer and good at what he does.</q>
+      <div class="who">Verified client review</div>
+    </article>
 
   </div>
 </div></section>
 
 <section id="skills"><div class="wrap">
-  <div class="sec-head"><span class="num">03 / SKILLS</span><h2>What I build</h2></div>
+  <div class="sec-head reveal"><span class="num">04 / SKILLS</span><h2>What I build</h2></div>
   <div class="skills">
-    <div class="skill-card"><div class="ico">⇄</div><h3>Multiplayer &amp; Networking</h3><ul>
+    <div class="skill-card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/><circle cx="4" cy="8" r="0"/></svg></div><h3>Multiplayer &amp; Networking</h3><ul>
       <li>Replication, RPCs, server-client architecture</li>
       <li>Dedicated and listen server setup</li>
       <li>GameMode, GameState, PlayerState, PlayerController design</li>
       <li>EOS &amp; Steam: sessions, lobbies, matchmaking</li></ul></div>
-    <div class="skill-card"><div class="ico">⚔</div><h3>Gameplay Programming</h3><ul>
+    <div class="skill-card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10.5v3M5.5 12h3M15.8 11h.01M18.2 13h.01"/></svg></div><h3>Gameplay Programming</h3><ul>
       <li>GAS: abilities, attributes, gameplay effects</li>
       <li>Combat, character mechanics, player interactions</li>
       <li>Inventory, crafting, progression systems</li>
       <li>UMG UI, HUDs, and menus tied to gameplay</li></ul></div>
-    <div class="skill-card"><div class="ico">◉</div><h3>AI Programming</h3><ul>
+    <div class="skill-card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></div><h3>AI Programming</h3><ul>
       <li>Behavior Trees and State Trees</li>
       <li>AI Perception</li>
       <li>Enemy, companion, and NPC behavior</li></ul></div>
-    <div class="skill-card"><div class="ico">⚡</div><h3>Optimization &amp; Bug Fixing</h3><ul>
+    <div class="skill-card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Optimization &amp; Bug Fixing</h3><ul>
       <li>Profiling: CPU, GPU, memory, network</li>
       <li>Debugging, crash fixing, refactoring</li>
       <li>Blueprint-to-C++ conversion, code reviews</li>
       <li>UE4 to UE5 migration</li>
       <li>Project analysis and new feature implementation</li></ul></div>
   </div>
+
+  <div class="toolbox reveal">
+    <h3>Tools &amp; expertise</h3>
+    <div class="pills"><span class="pill">Unreal Engine</span><span class="pill">C++</span><span class="pill">Blueprints</span><span class="pill">UnrealScript</span><span class="pill">Game Development</span><span class="pill">PC Games</span><span class="pill">Game Design</span><span class="pill">Game Development Bug Fix</span><span class="pill">AR &amp; VR</span><span class="pill">Multiplayer</span><span class="pill">Performance Optimization</span><span class="pill">Game Prototype</span><span class="pill">Mobile Game Development</span><span class="pill">Game Engines</span><span class="pill">Online Multiplayer</span><span class="pill">Game Mechanics</span><span class="pill">Steam</span><span class="pill">Claude Code</span><span class="pill">AI Development</span><span class="pill">EOS</span></div>
+  </div>
+
+  <div class="cert reveal">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14.2-1.6 7.3L12 19l5.1 2.5-1.6-7.3"/></svg></div>
+    <div>
+      <h3>Unreal Engine 5 Game Development Specialization</h3>
+      <p>Epic Games · Coursera</p>
+    </div>
+    <span class="meta">Issued April 2024</span>
+  </div>
 </div></section>
 
 <section id="how"><div class="wrap">
-  <div class="sec-head"><span class="num">04 / PROCESS</span><h2>How I work</h2></div>
+  <div class="sec-head reveal"><span class="num">05 / PROCESS</span><h2>How I work</h2></div>
   <div class="how">
-    <div><b>Clean Unreal C++</b><span>Documented, maintainable code your team can read.</span></div>
-    <div><b>Scalable architecture</b><span>Features that fit your existing project structure.</span></div>
-    <div><b>Regular updates</b><span>Progress shared with builds or video previews.</span></div>
-    <div><b>Clean handoff</b><span>Clear communication and a handoff your team can build on.</span></div>
+    <div class="reveal"><span class="ghost">01</span><b>Clean Unreal C++</b><span>Documented, maintainable code your team can read.</span></div>
+    <div class="reveal"><span class="ghost">02</span><b>Scalable architecture</b><span>Features that fit your existing project structure.</span></div>
+    <div class="reveal"><span class="ghost">03</span><b>Regular updates</b><span>Progress shared with builds or video previews.</span></div>
+    <div class="reveal"><span class="ghost">04</span><b>Clean handoff</b><span>Clear communication and a handoff your team can build on.</span></div>
   </div>
 </div></section>
 
 <section id="contact"><div class="wrap">
-  <div class="contact-box">
-    <span class="num">05 / CONTACT</span>
+  <div class="contact-box reveal">
+    <span class="num">06 / CONTACT</span>
     <h2>Let's build your game</h2>
     <p>Send me your project brief or a short description of the problem. I'll review it and reply with a clear plan and estimate.</p>
     <div class="contact-list">
-      <a class="primary" href="mailto:Karamatghose363@gmail.com">✉ Karamatghose363@gmail.com</a>
+      <a class="primary" href="mailto:Karamatghose363@gmail.com">Email me →</a>
       <a href="https://github.com/Karamatg07" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
-    <div class="copy">Email: Karamatghose363@gmail.com · <button id="cp" type="button">Copy email</button></div>
   </div>
 </div></section>
 
-<footer>© 2026 Karamat Ghose · Unreal Engine 5 Developer · Lahore, Pakistan</footer>
+<footer>
+  <span>© 2026 Karamat Ghose · Unreal Engine 5 Developer · Lahore, Pakistan</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
 <script>
-document.getElementById('cp').addEventListener('click',async e=>{
-  try{await navigator.clipboard.writeText('Karamatghose363@gmail.com');e.target.textContent='Copied!'}
-  catch(err){e.target.textContent='Select the email above to copy'}
-});
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* marquee */
+  var words = ['Unreal Engine 5','C++','Blueprints','Multiplayer','Replication','Gameplay Ability System',
+               'Niagara VFX','Behavior Trees','AI Perception','Steam','EOS','UMG','AR & VR','Claude Code',
+               'Game Mechanics','Profiling','Optimization'];
+  var track = document.getElementById('track');
+  if(track){
+    var html = words.map(function(w){ return '<span>'+w+'</span>'; }).join('');
+    track.innerHTML = html + html;
+  }
+
+  /* nav */
+  var nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('.mobile a').forEach(function(a){
+    a.addEventListener('click', function(){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); });
+  });
+
+  /* scroll progress + sticky + active link */
+  var prog = document.getElementById('prog');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.links a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    nav.classList.toggle('stuck', y > 10);
+    var idx = -1;
+    for (var i = 0; i < sections.length; i++){
+      if (sections[i] && sections[i].getBoundingClientRect().top <= 140) idx = i;
+    }
+    navLinks.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+  }, {passive:true});
+  onScroll();
+
+  /* hero spotlight */
+  var header = document.querySelector('header');
+  if(header && !reduce && window.matchMedia('(pointer:fine)').matches){
+    header.addEventListener('pointermove', function(e){
+      var r = header.getBoundingClientRect();
+      header.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      header.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  }
+
+  /* rotating role word */
+  var rot = document.getElementById('rot');
+  if(rot && !reduce){
+    var roles = ['Multiplayer','Gameplay Ability System','Enemy AI','C++ & Blueprints','Optimization'];
+    var n = 0;
+    setInterval(function(){
+      rot.style.opacity = '0';
+      rot.style.transition = 'opacity .28s';
+      setTimeout(function(){ n = (n + 1) % roles.length; rot.textContent = roles[n]; rot.style.opacity = '1'; }, 280);
+    }, 2600);
+  }
+
+  /* reveal on scroll */
+  var items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var sibs = Array.prototype.slice.call(en.target.parentElement.children).filter(function(c){ return c.classList.contains('reveal'); });
+          var i = sibs.indexOf(en.target);
+          en.target.style.transitionDelay = (i > 0 ? Math.min(i, 5) * 70 : 0) + 'ms';
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.12});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* stat count-up */
+  var stats = document.querySelectorAll('[data-count]');
+  function countUp(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var suffix = el.getAttribute('data-suffix') || '';
+    if(reduce){ el.textContent = target + suffix; return; }
+    var start = performance.now(), dur = 1100;
+    function step(now){
+      var p = Math.min((now - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ countUp(en.target); io2.unobserve(en.target); } });
+    }, {threshold:.6});
+    stats.forEach(function(el){ io2.observe(el); });
+  } else {
+    stats.forEach(countUp);
+  }
+
+  /* project filters */
+  var filters = document.getElementById('filters');
+  if(filters){
+    filters.addEventListener('click', function(e){
+      var btn = e.target.closest('button');
+      if(!btn) return;
+      var f = btn.getAttribute('data-f');
+      filters.querySelectorAll('button').forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      document.querySelectorAll('#grid .proj').forEach(function(card){
+        var cats = (card.getAttribute('data-cat') || '').split(' ');
+        card.classList.toggle('hide', f !== 'all' && cats.indexOf(f) === -1);
+      });
+    });
+  }
+})();
 </script>
 </body>
 </html>
